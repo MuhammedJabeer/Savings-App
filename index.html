@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One lakh challenge 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#a5361f"><meta name="apple-mobile-web-app-title" content="One lakh">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d09);--ink:light-dark(#2b100a,#ffeee6);--soft:light-dark(#76493c,#d9ab9b);--line:light-dark(#e6c4b8,#5a2d20);--clay:#a5361f;--pot:light-dark(#fbe3d8,#34180f);--sun:#ffd043}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:28px}p{margin:0}
+section,header,footer{padding:32px max(16px,calc(50vw - 520px))}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.6}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #2b100a}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--clay);color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:center}
+header h1{font-size:clamp(22px,4vw,34px)}
+header .big{font-size:clamp(42px,10vw,84px);margin-top:14px}
+header p{font-size:17px}header svg{width:100%;max-height:340px;display:block}
+#fill{transition:transform .5s ease-out}
+#pace{margin-top:12px;font-weight:600;color:var(--sun)}
+</style>
+<header>
+<div>
+<h1>One lakh challenge 2027</h1>
+<div class="big" id="saved">₹0</div>
+<p id="count">saved of ₹1,01,000</p>
+<p id="pace" role="status">Opening your boxes…</p>
+</div>
+<svg viewBox="0 0 300 300" role="img" aria-label="Clay money pot that fills as you save">
+<defs><clipPath id="body"><path d="M150 62C62 62 26 118 26 172c0 62 48 104 124 104s124-42 124-104C274 118 238 62 150 62Z"/></clipPath>
+<pattern id="coins" width="44" height="30" patternUnits="userSpaceOnUse"><rect width="44" height="30" fill="#e59a12"/><ellipse cx="22" cy="10" rx="21" ry="9" fill="#ffd043"/><ellipse cx="22" cy="9" rx="14" ry="5" fill="#ffe38a"/><ellipse cx="0" cy="25" rx="21" ry="9" fill="#ffd043"/><ellipse cx="44" cy="25" rx="21" ry="9" fill="#ffd043"/></pattern></defs>
+<ellipse cx="156" cy="280" rx="112" ry="13" fill="#74210f"/>
+<g clip-path="url(#body)"><rect width="300" height="300" fill="#e07b4e"/>
+<path d="M200 50C262 120 246 230 150 290h150V50Z" fill="#c55f35"/>
+<path d="M44 150c10-40 40-66 74-74" stroke="#ffb48c" stroke-width="9" stroke-linecap="round" fill="none"/>
+<g id="fill" style="transform:translateY(220px)"><rect y="62" width="300" height="240" fill="url(#coins)"/></g>
+<path d="M20 128q32 18 65 0t65 0 65 0 65 0" stroke="#fff" stroke-opacity=".75" stroke-width="4" fill="none"/></g>
+<path d="M128 64c-4-16 4-30 22-30s26 14 22 30Z" fill="#e07b4e"/><path d="M152 34c16 1 24 14 20 30h-16Z" fill="#c55f35"/>
+<rect x="112" y="84" width="76" height="11" rx="5.5" fill="#4a1307"/>
+</svg>
+</header>
+
+<style>
+#week{background:var(--pot)}
+#week form{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+#week label{flex-basis:100%;font-weight:600}
+#cash{width:150px;height:48px;border:2px solid var(--clay);border-radius:10px;background:var(--bg);padding:0 14px;font-size:20px;font-weight:600}
+#chips button{background:var(--bg);border:1px solid var(--line);padding:0 14px;font-weight:500}#chips{display:flex;flex-wrap:wrap;gap:8px}
+#picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+#picks:empty{display:none}
+#picks button{background:var(--clay);color:#fff;text-align:left;padding:14px 16px}
+#picks b{display:block;font:700 26px/1.15 "Baloo 2",system-ui}
+#hint{margin-top:14px;max-width:66ch}
+</style>
+<section id="week">
+<h2>This week</h2>
+<p id="weekline" class="soft" style="margin-top:6px"></p>
+<form id="f"><label for="cash">How much can you put aside?</label>
+<input id="cash" inputmode="numeric" autocomplete="off" placeholder="₹300" maxlength="7">
+<div id="chips"></div></form>
+<div id="picks" aria-live="polite"></div>
+<p id="hint"></p>
+</section>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}
+#view{background:transparent;border:2px solid var(--clay);padding:0 16px;font-weight:600}
+#board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+#board button{padding:0;background:var(--pot);border:1px solid var(--line);font-weight:600;font-size:15px;min-height:50px;transition:background .15s}
+#board .on{background:var(--clay);border-color:var(--clay);color:#fff}
+#board .on::before{content:"✓ ";color:var(--sun)}
+#board .hit{outline:3px solid var(--sun);outline-offset:-3px}
+@media(max-width:680px){#board{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<section>
+<div class="top"><div><h2>Your 100 boxes</h2><p class="soft" id="left"></p></div><button id="view" aria-pressed="false">Show open only</button></div>
+<div id="board"></div>
+</section>
+
+<style>
+#log{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:36px;border-top:1px solid var(--line)}
+.m{display:grid;grid-template-columns:64px minmax(0,1fr) 78px;gap:10px;align-items:center;height:30px;font-size:15px}
+.m i{display:block;height:16px;background:var(--clay);border-radius:0 5px 5px 0}.m span:last-child{text-align:right}
+#list{list-style:none;padding:0;margin:14px 0 0}#list li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);min-height:50px}
+#list b{width:80px}#list span{flex:1}#list button,#more,#reset{background:transparent;text-decoration:underline;padding:0 8px}
+footer{border-top:1px solid var(--line);font-size:14px}footer a{color:inherit}footer p{margin-bottom:8px}.lk{background:transparent;text-decoration:underline;padding:0 8px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#2b100a;color:#fff;border:1px solid #76493c;border-radius:12px;padding:4px 8px 4px 18px;display:flex;align-items:center;gap:10px;min-height:52px}
+#toast button{background:transparent;color:var(--sun);font-weight:600;padding:0 12px}
+</style>
+<section id="log">
+<div><h2>By month</h2><div id="months" style="margin-top:14px"></div></div>
+<div><h2>History</h2><p id="none" class="soft" style="margin-top:14px">Nothing ticked yet. Your first box will appear here.</p><ul id="list"></ul><button id="more" hidden>Show all</button></div>
+</section>
+<footer>
+<p id="store" class="soft"></p>
+<p class="soft">This page only keeps count. Move the money into your own account or pot when you tick a box. Chart from a <a href="https://www.instagram.com/reel/DhQ4AM-yx2P/">reel by chillara.machan</a>.</p>
+<button id="save" class="lk">Save backup</button><button id="load" class="lk">Restore backup</button><input type="file" id="file" accept=".json,application/json" hidden>
+<button id="reset" hidden>Clear all boxes</button>
+</footer>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), rs=n=>'₹'+n.toLocaleString('en-IN');
+const ALL=Array.from({length:100},(_,i)=>(i+1)*20), GOAL=101000, KEY='lakh2027', START=new Date(2027,0,1), END=new Date(2028,0,1);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let ticks=new Map(), ready=false, col=null, db=null, openOnly=false, all=false, timer, armed=0;
+const busy=new Map(); // box -> wanted time, or null when being cleared
+const valid=(n,at)=>Number.isInteger(n)&&n>=20&&n<=2000&&n%20===0&&Number.isFinite(at);
+const days=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-START)/864e5);
+const week=d=>Math.floor(days(d)/7);
+
+function suggest(cash,open){
+  const one=open.filter(n=>n<=cash).pop();
+  let two=null;
+  for(let i=0;i<open.length;i++)for(let j=i+1;j<open.length;j++){
+    const a=open[i],b=open[j],s=a+b;
+    if(s>cash)break;
+    if(!two||s>two[0]+two[1]||(s===two[0]+two[1]&&b-a<two[1]-two[0]))two=[a,b];
+  }
+  return [one&&[one],two].filter(Boolean);
+}
+function cashNow(){return +$('cash').value.replace(/\D/g,'')||0}
+
+function drawWeek(){
+  const open=ALL.filter(n=>!ticks.has(n)), c=cashNow(), p=c&&open.length?suggest(c,open):[];
+  $('picks').innerHTML=p.map(a=>`<button data-p="${a}" ${ready?'':'disabled'}><b>${a.map(rs).join(' + ')}</b>Tick ${a.length>1?'two boxes, '+rs(a[0]+a[1])+' together':'one box'}</button>`).join('');
+  const hit=new Set(p.flat());
+  for(const b of $('board').children)b.classList.toggle('hit',hit.has(+b.dataset.n));
+  const big=open.filter(n=>n>1800).length;
+  $('hint').textContent=!open.length?'Every box is ticked.':
+    c&&!p.length?`The smallest open box is ${rs(open[0])}.`:
+    big?`Don’t leave the big ones for last. The ten boxes above ₹1,800 come to ₹19,100, and ${big} ${big===1?'is':'are'} still open. Take one in a week when you have extra cash, and keep small boxes for tight weeks.`:
+    'All ten of the biggest boxes are done. The rest is easier.';
+}
+function draw(){
+  const sum=[...ticks.keys()].reduce((a,b)=>a+b,0), k=ticks.size, now=new Date(), d=days(now), w=week(now);
+  $('saved').textContent=rs(sum);
+  $('count').textContent=`saved of ₹1,01,000, ${k} of 100 boxes`;
+  $('fill').style.transform=`translateY(${220-sum/GOAL*195}px)`;
+  const lag=Math.min(100,w*2)-k;
+  if(ready)$('pace').textContent=k===100?'Challenge complete!':d<0?`Starts 1 January, ${-d} day${d===-1?'':'s'} to go`:now>=END?`2027 is over with ${100-k} boxes open`:lag>0?`${lag} box${lag===1?'':'es'} behind pace`:'On pace';
+  const mine=[...ticks.values()].filter(t=>week(new Date(t))===w).length;
+  $('weekline').textContent=d<0?'Two boxes a week from 1 January finishes in 50 weeks. You can tick early if you like.':now>=END?'You can keep ticking until every box is done.':`Week ${w+1}: ${mine} of 2 boxes ticked.`;
+  $('left').textContent=k===100?'All done':`${rs(GOAL-sum)} to go. Tap a box once you’ve saved that amount.`;
+  for(const b of $('board').children){
+    const n=+b.dataset.n,on=ticks.has(n);
+    b.className=on?'on':'';b.setAttribute('aria-pressed',on);b.disabled=!ready||busy.has(n);b.hidden=openOnly&&on;
+  }
+  const tot=Array(12).fill(0);let other=0;
+  for(const [n,t] of ticks){const x=new Date(t);x.getFullYear()===2027?tot[x.getMonth()]+=n:other+=n}
+  const rows=MON.map((m,i)=>[m,tot[i]]);if(other)rows.unshift(['Other',other]);
+  const top=Math.max(8417,...rows.map(r=>r[1]));
+  $('months').innerHTML=rows.map(([m,v])=>`<div class="m"><span>${m}</span><i style="width:${v/top*100}%"></i><span>${v?rs(v):'–'}</span></div>`).join('');
+  const h=[...ticks].sort((a,b)=>b[1]-a[1]);
+  $('none').hidden=k>0;$('more').hidden=k<=6;$('more').textContent=all?'Show fewer':`Show all ${k}`;
+  $('list').innerHTML=(all?h:h.slice(0,6)).map(([n,t])=>`<li><b>${rs(n)}</b><span>${new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span><button data-u="${n}" aria-label="Remove ${rs(n)}">Remove</button></li>`).join('');
+  $('reset').hidden=!ready||!k;
+  drawWeek();
+}
+function toast(msg,undo){
+  clearTimeout(timer);const t=$('toast');t.firstChild.textContent=msg;t.lastChild.hidden=!undo;t.lastChild.onclick=()=>{t.hidden=true;undo&&undo()};
+  t.hidden=false;timer=setTimeout(()=>t.hidden=true,6000);
+}
+function keepLocal(){try{localStorage.setItem(KEY,JSON.stringify([...ticks]));return true}catch{return false}}
+
+// changes: [[box, time or null], ...]
+async function change(changes,msg){
+  if(!ready)return;
+  changes=changes.filter(([n])=>!busy.has(n));if(!changes.length)return;
+  const before=changes.map(([n])=>[n,ticks.get(n)??null]);
+  for(const [n,at] of changes){at===null?ticks.delete(n):ticks.set(n,at);if(col)busy.set(n,at)}
+  draw();
+  if(msg)toast(msg,()=>change(before));
+  if(!col){if(!keepLocal())toast('This browser is blocking storage, so this won’t be kept.');return}
+  let bad=0;
+  for(let i=0;i<changes.length;i++){
+    const [n,at]=changes[i];
+    try{const doc=db.doc(col+'/b'+n);at===null?await doc.delete():await doc.set({n,at})}
+    catch{bad++;const old=before[i][1];old===null?ticks.delete(n):ticks.set(n,old)}
+    busy.delete(n);
+  }
+  draw();
+  if(bad)toast('Couldn’t save that. Check your connection and try again.');
+}
+function tick(list){const at=Date.now();change(list.map(n=>[n,at]),list.map(rs).join(' and ')+' saved')}
+function untick(n){change([[n,null]],rs(n)+' removed')}
+
+$('board').innerHTML=ALL.map(n=>`<button data-n="${n}" aria-label="${rs(n)}" disabled>${n}</button>`).join('');
+$('chips').innerHTML=[100,300,500,1000,2000].map(n=>`<button type="button" data-c="${n}">${rs(n)}</button>`).join('');
+$('board').onclick=e=>{const n=+e.target.dataset.n;if(n)ticks.has(n)?untick(n):tick([n])};
+$('chips').onclick=e=>{if(e.target.dataset.c){$('cash').value=e.target.dataset.c;drawWeek()}};
+$('cash').oninput=drawWeek;
+$('f').onsubmit=e=>{e.preventDefault();$('cash').blur()};
+$('picks').onclick=e=>{const b=e.target.closest('[data-p]');if(b){$('cash').value='';tick(b.dataset.p.split(',').map(Number))}};
+$('list').onclick=e=>{if(e.target.dataset.u&&ready)untick(+e.target.dataset.u)};
+$('more').onclick=()=>{all=!all;draw()};
+$('view').onclick=()=>{openOnly=!openOnly;$('view').setAttribute('aria-pressed',openOnly);$('view').textContent=openOnly?'Show all':'Show open only';draw()};
+$('reset').onclick=()=>{
+  if(Date.now()-armed>5000){armed=Date.now();$('reset').textContent='Tap again to clear every box';setTimeout(()=>$('reset').textContent='Clear all boxes',5000);return}
+  armed=0;$('reset').textContent='Clear all boxes';change([...ticks.keys()].map(n=>[n,null]),'All boxes cleared');
+};
+$('save').onclick=async()=>{
+  const f=new File([JSON.stringify({app:KEY,ticks:[...ticks]})],'one-lakh-backup.json',{type:'application/json'});
+  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());if(d.app!==KEY||!Array.isArray(d.ticks))throw 0;
+    const old=ticks;ticks=new Map(d.ticks.filter(([n,at])=>valid(n,at)));keepLocal();draw();
+    toast(ticks.size+' boxes restored',()=>{ticks=old;keepLocal();draw()});
+  }catch{toast('That file isn’t a backup from this app.')}
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+
+function local(){
+  try{for(const [n,at] of JSON.parse(localStorage.getItem(KEY)||'[]'))if(valid(n,at))ticks.set(n,at)}catch{}
+  ready=true;$('store').textContent='Progress is kept on this phone only. Save a backup now and then.';draw();
+}
+local();
+navigator.storage?.persist?.();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
